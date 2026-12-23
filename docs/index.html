@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪渡り ─ Snow Crossing</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#0c1118;color:#efe5ce;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main {width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative}
+canvas {width:100%;height:100%;display:block;outline:none}
+section {position:absolute;inset:0;text-align:center;display:grid;place-content:center;background:radial-gradient(ellipse at 54% 18%,#354550,#131d27 65%,#0c1118);font:16px 'Hiragino Mincho ProN',serif}
+h1 {font-size:clamp(38px,6vw,96px);letter-spacing:.28em;text-indent:.28em;margin:0}
+small {display:block;letter-spacing:.36em;color:#deb278;font:12px Georgia;letter-spacing:.36em;margin:1rem auto 3rem}
+aside {width: min(58vw,340px);height:2px;background:#48505a}
+div {height:100%;background:#e5b76e;width:0;transition:width .3s}
+p {font-size:13px;letter-spacing:.15em;max-width:80vw}
+</style>
+<main>
+<canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="雪渡り"></canvas>
+<section><h1>雪渡り</h1><small>SNOW CROSSING</small><aside><div></div></aside><p>読み込み中</p></section>
+</main>
+<script src="Build/889ac7e96338eb27a88411914a16fc3c.loader.js"></script>
+<script>
+const canvas=document.querySelector("canvas");
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+createUnityInstance(canvas,{
+  dataUrl:"Build/a90d8bf75e394c16d83523cbb0a0b4c0.data.unityweb",
+  frameworkUrl:"Build/2ec8b923bd43d3c3c175d7558e22999d.framework.js.unityweb",
+  codeUrl:"Build/5e94b5042250d954909b7e27010617cc.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",
+  companyName:"DefaultCompany",
+  productName:"MrBushido",
+  productVersion:"0.1.0",
+  devicePixelRatio:Math.min(1.5,1600/Math.max(canvas.clientWidth,1),window.devicePixelRatio)
+},progress=>{
+  document.querySelector("div").style.width=100*progress+"%";
+  document.querySelector("p").textContent="読み込み中　"+Math.round(progress*100)+"%";
+}).then(()=>{
+  document.querySelector("section").remove();
+  canvas.focus();
+}).catch(error=>document.querySelector("p").textContent="起動できませんでした　"+error);
+</script>
+</html>
